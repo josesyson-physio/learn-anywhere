@@ -840,9 +840,23 @@ document.querySelector("nav.tabs").addEventListener("keydown", e => {
   e.preventDefault(); const v = views[(j + views.length) % views.length]; show(v); $(`[data-view="${v}"]`).focus();
 });
 
-function showExample(){ $("#answer").replaceChildren(renderAnswer({...LIB[0], uni:"Tamil Nadu Dr. M.G.R. Medical University", qtype:"Long essay"}, { badge: "Example answer" })); }
+let openedFromLink = false;
+function showExample(){ if (openedFromLink) return; $("#answer").replaceChildren(renderAnswer({...LIB[0], uni:"Tamil Nadu Dr. M.G.R. Medical University", qtype:"Long essay"}, { badge: "Example answer" })); }
 $("#q").value = "Physiotherapy management of frozen shoulder";
 setStatus(""); renderSubjects(); showExample(); renderShelf(); renderMgr(); renderLib(); renderToday(); newRound(); renderQuiz();
+
+/* Topic links from partner apps such as Exercise Prescriptor:
+   ?topic=<id> opens that library topic; ?q=<words> opens the closest match. Text only, never markup. */
+(function openFromLink(){
+  let p; try { p = new URLSearchParams(location.search); } catch { return; }
+  const id = (p.get("topic") || "").trim().slice(0, 80), q = (p.get("q") || "").trim().slice(0, 120);
+  if (!id && !q) return;
+  openedFromLink = true;
+  show("ask");
+  const it = id ? allItems().find(x => x.id === id) : null;
+  if (it) { $("#answer").replaceChildren(renderAnswer(it, { badge: "From library" })); $("#answer").scrollIntoView({ block: "start" }); }
+  else if (q || id) { $("#q").value = q || id.replace(/-/g, " "); showLibMatch(q || id.replace(/-/g, " ")); }
+})();
 try { const t = localStorage.getItem("la-tab"); if (views.includes(t)) show(t); } catch {}
 
 (async () => {
