@@ -13,6 +13,10 @@ Free, open-source physiotherapy learning for every student, including those who 
 
 The public site has no AI and no paid services: "Find my answer" opens the closest ready topic from the library. AI-written answers (any topic, in 12 languages) only work in the Claude-hosted prototype.
 
+## Link to a topic
+
+Other apps can open a library topic directly: `?topic=<id>` (for example `?topic=pfps`) opens that topic, and `?q=<words>` opens the closest match. Exercise Prescriptor by MotionPlus Physio uses this for its handbook cross-check.
+
 ## Run it
 
 It's plain HTML, CSS and JavaScript, with no build step.
